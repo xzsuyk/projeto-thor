@@ -12,7 +12,7 @@ import { aquecimento, faixaPara, primeiroPesado, sugerirCarga, sugerirTroca, typ
 import { emLista, formatarKg, formatarNumero, maiuscula } from '../logica/texto.ts';
 import { prepararSom } from '../nucleo/aparelho.ts';
 import { useHistorico, useHoje, usePesos, usePreferencias, useSeriesDaSessao, useSessaoAberta, useSessoes } from '../nucleo/ganchos.ts';
-import { capaDe, descreverSeries, exercicioDoItem, miniaturaDe, musculosDoTreino, proximoTreino, semanaDe, treinoAtrasado, treinoDoDia, type EstadoDia, type TreinoId } from '../nucleo/plano.ts';
+import { capaDe, descreverSeries, exercicioDoItem, miniaturaDe, musculosDoTreino, proximoTreino, semanaDe, treinoAtrasado, treinoCom, treinoDoDia, type EstadoDia, type TreinoId } from '../nucleo/plano.ts';
 import { ir, type Rota } from '../nucleo/rotas.ts';
 import { Cena } from '../ui/Cena.tsx';
 import { Icone } from '../ui/Icone.tsx';
@@ -82,7 +82,7 @@ function Semana() {
     const antes = ultima ? `Feito ${quando(ultima.data, hoje)}` : 'Ainda não feito';
     return atrasou(t.id) ? <span className="treino-atraso">Ficou para trás{ultima && `, último ${quando(ultima.data, hoje)}`}</span> : antes;
   };
-  const resumo = (t: Plano): string => `${t.itens.length} exercícios, ${estimarDuracao(t, EXERCICIOS, prefs.descansos)} min`;
+  const resumo = (t: Plano): string => `${t.itens.length} exercícios, ${estimarDuracao(treinoCom(t.id, prefs.series), EXERCICIOS, prefs.descansos)} min`;
 
   return (
     <main className="tela">
@@ -172,7 +172,7 @@ const OLHAR: Record<TreinoId, { centro: [number, number, number]; altura: number
   'inferior-b': { centro: [0, 0.5, 0], altura: 1.45, azimute: 150 },
 };
 
-function Detalhe({ treino }: { treino: Plano }) {
+function Detalhe({ treino: original }: { treino: Plano }) {
   const hoje = useHoje();
   const prefs = usePreferencias();
   const sessoes = useSessoes();
@@ -191,6 +191,7 @@ function Detalhe({ treino }: { treino: Plano }) {
       </main>
     );
 
+  const treino = treinoCom(original.id, prefs.series);
   const ultima = ultimaVez(treino.id, sessoes);
   const outro = aberta && aberta.treino !== treino.id ? treinoPorId(aberta.treino) : null;
   const feitas = seriesAbertas?.filter((s) => !s.aquecimento).length ?? 0;

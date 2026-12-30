@@ -50,6 +50,7 @@ export const PREFERENCIAS_PADRAO: Preferencias = {
   incrementos: { menorAnilha: 1.25, halter: 2, maquina: 5, polia: 5, porExercicio: {} },
   barraKg: 20,
   trocas: {},
+  series: {},
   descansos: {},
   cardapio: CARDAPIO_PADRAO,
   ajustes: [],

@@ -248,6 +248,7 @@ async function mesclarConfig({ preferencias: doArquivo, inicio }: Dados): Promis
   const juntas: Partial<Preferencias> = { ...doArquivo, ...daqui };
   if (doArquivo.equipamentos && daqui.equipamentos) juntas.equipamentos = { ...doArquivo.equipamentos, ...daqui.equipamentos };
   if (doArquivo.trocas && daqui.trocas) juntas.trocas = { ...doArquivo.trocas, ...daqui.trocas };
+  if (doArquivo.series && daqui.series) juntas.series = { ...doArquivo.series, ...daqui.series };
   if (doArquivo.descansos && daqui.descansos) juntas.descansos = { ...doArquivo.descansos, ...daqui.descansos };
   if (doArquivo.ajustes && daqui.ajustes) {
     const datas = new Set(daqui.ajustes.map((a) => a.data));

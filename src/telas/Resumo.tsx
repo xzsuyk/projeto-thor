@@ -9,7 +9,7 @@ import { cargasPorDia, recordes, volumeSemanal, type Recorde } from '../logica/d
 import { sugerirCarga } from '../logica/progressao.ts';
 import { emLista, formatarKg, formatarNumero, maiuscula } from '../logica/texto.ts';
 import { useHistorico, useHoje, usePreferencias, useSeries, useSessoes } from '../nucleo/ganchos.ts';
-import { capaDe } from '../nucleo/plano.ts';
+import { capaDe, treinoCom } from '../nucleo/plano.ts';
 import { ir, type Rota } from '../nucleo/rotas.ts';
 import { Cena } from '../ui/Cena.tsx';
 import { Icone } from '../ui/Icone.tsx';
@@ -58,7 +58,7 @@ export default function Resumo({ rota }: { rota: Rota }) {
       </main>
     );
 
-  const treino = treinoPorId(sessao.treino);
+  const treino = treinoCom(sessao.treino, prefs.series);
   const feitas = series.filter((s) => s.sessao === sessao.id && !s.aquecimento);
   const anteriores = sessoes.filter((s) => s.fim !== null && antesDe(s, sessao));
   const idsAntes = new Set(anteriores.map((s) => s.id));

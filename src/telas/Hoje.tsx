@@ -11,7 +11,7 @@ import { formatarKg, formatarNumero, maiuscula } from '../logica/texto.ts';
 import { prepararSom } from '../nucleo/aparelho.ts';
 import { useDia, useDias, useHoje, usePesos, usePreferencias, useSeries, useSessaoAberta, useSessoes } from '../nucleo/ganchos.ts';
 import { DIAS_LEMBRETE, diasSemBackup } from '../nucleo/backup.ts';
-import { capaDe, musculosDoTreino, proximoTreino, semanaDe, treinoAtrasado, treinoDoDia } from '../nucleo/plano.ts';
+import { capaDe, musculosDoTreino, proximoTreino, semanaDe, treinoAtrasado, treinoCom, treinoDoDia } from '../nucleo/plano.ts';
 import { ir } from '../nucleo/rotas.ts';
 import { treinoPorId } from '../dados/treinos.ts';
 import { Cena } from '../ui/Cena.tsx';
@@ -71,7 +71,7 @@ export default function Hoje() {
       ? `${proximo.treino.nome} ${quando}. Músculo cresce no descanso.`
       : feitoHoje && !aberta
         ? `${destaque.nome} concluído. Agora é comer e dormir bem.`
-        : `${destaque.foco}. ${destaque.itens.length} exercícios, cerca de ${estimarDuracao(destaque, EXERCICIOS, prefs.descansos)} min.`;
+        : `${destaque.foco}. ${destaque.itens.length} exercícios, cerca de ${estimarDuracao(treinoCom(destaque.id, prefs.series), EXERCICIOS, prefs.descansos)} min.`;
 
   const semBackup = diasSemBackup(hoje, sessoes.length ? prefs.perfil.dataInicio : undefined);
   const { feito } = totaisDoDia(dia);

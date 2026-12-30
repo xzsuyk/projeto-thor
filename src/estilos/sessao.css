@@ -84,6 +84,8 @@
 .sessao-lista .atual .forte { color: var(--raio); }
 .botao.sessao-apagar { color: var(--ruim); }
 .sessao-tempos { display: flex; flex-wrap: wrap; gap: 8px; }
+.sessao-tempos.quantas { display: grid; grid-template-columns: repeat(4, 1fr); }
+.sessao-tempos.quantas .chip { justify-content: center; }
 .apoio + .sessao-tempos { margin-top: 16px; }
 .sessao-total { font-size: 56px; }
 .sessao-desenho { display: grid; place-items: center; height: 172px; padding-bottom: 26px; border-radius: var(--canto); background: var(--placa-2); overflow: hidden; }

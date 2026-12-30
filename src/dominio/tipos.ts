@@ -308,6 +308,10 @@ export interface AjusteCaloria {
   resposta: 'aceito' | 'dispensado';
 }
 
+/** Item do plano. Leva o treino porque o mesmo exercício pode estar em dois dias. */
+export type ChaveSeries = `${TreinoId}/${ExercicioId}`;
+export const MAX_SERIES = 8;
+
 export interface Preferencias {
   perfil: Perfil;
   metaKcal: number;
@@ -319,6 +323,8 @@ export interface Preferencias {
   barraKg: number;
   /** Trocas permanentes: exercício do plano → alternativa usada no lugar. */
   trocas: Partial<Record<ExercicioId, ExercicioId>>;
+  /** Número de séries escolhido pelo usuário, por item do plano. Sem escolha, vale o do plano. */
+  series: Partial<Record<ChaveSeries, number>>;
   /** Descanso escolhido pelo usuário, em segundos, por exercício. */
   descansos: Partial<Record<ExercicioId, number>>;
   /** Cardápio padrão, já com trocas permanentes. */

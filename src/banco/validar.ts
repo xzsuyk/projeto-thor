@@ -18,6 +18,8 @@ import type {
   Sessao,
   TreinoId,
 } from '../dominio/tipos.ts';
+import { TREINOS } from '../dados/treinos.ts';
+import { MAX_SERIES, type ChaveSeries } from '../dominio/tipos.ts';
 import { ehDataISO } from '../logica/datas.ts';
 import { arredondar, formatarNumero } from '../logica/texto.ts';
 
@@ -253,6 +255,12 @@ function validarAjuste(x: unknown): AjusteCaloria {
   return { data: validarData(a.data), delta: a.delta, resposta: a.resposta };
 }
 
+const CHAVES_SERIES: ReadonlySet<string> = new Set(TREINOS.flatMap((t) => t.itens.map((i): ChaveSeries => `${t.id}/${i.exercicio}`)));
+function validarQuantasSeries(x: unknown): number {
+  if (!Number.isInteger(x) || (x as number) < 1 || (x as number) > MAX_SERIES) throw new Error(`O número de séries precisa ser de 1 a ${MAX_SERIES}.`);
+  return x as number;
+}
+
 const PREFERENCIAS: { [K in keyof Preferencias]: (x: unknown) => Preferencias[K] } = {
   perfil: validarPerfil,
   metaKcal: (x) => numero(x, LIMITES.metaKcal),
@@ -262,6 +270,7 @@ const PREFERENCIAS: { [K in keyof Preferencias]: (x: unknown) => Preferencias[K]
   incrementos: validarIncrementos,
   barraKg: (x) => numero(x, { nome: 'O peso da barra', min: 0, max: 50 }),
   trocas: (x) => mapa<ExercicioId, ExercicioId>(x, 'A lista de trocas', EXERCICIOS_IDS, validarExercicio),
+  series: (x) => mapa<ChaveSeries, number>(x, 'A lista de séries', CHAVES_SERIES, validarQuantasSeries),
   descansos: (x) =>
     mapa<ExercicioId, number>(x, 'A lista de descansos', EXERCICIOS_IDS, (v) => numero(v, { nome: 'O descanso em segundos', min: 10, max: 900 })),
   cardapio: (x) => validarRefeicoes(x, validarItem),

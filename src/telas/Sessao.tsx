@@ -5,7 +5,6 @@ import '../estilos/sessao.css';
 import { apagarSerie, atualizarSerie, concluirSessao, descartarSessao, registrarSerie, salvarPreferencias } from '../banco/consultas.ts';
 import { EQUIPAMENTOS } from '../dados/equipamentos.ts';
 import { EXERCICIOS } from '../dados/exercicios/index.ts';
-import { treinoPorId } from '../dados/treinos.ts';
 import type { Exercicio, ExercicioId, ItemTreino, Preferencias, Serie, Sessao } from '../dominio/tipos.ts';
 import { recordes, type Recorde } from '../logica/desempenho.ts';
 import { aquecimento, faixaPara, menorSubida, primeiroPesado, sugerirCarga, sugerirTroca } from '../logica/progressao.ts';
@@ -14,12 +13,13 @@ import { mudarAndamento, useAndamento } from '../nucleo/andamento.ts';
 import { bipar, manterTelaLigada, prepararSom, vibrar } from '../nucleo/aparelho.ts';
 import { useDescanso, useRestante } from '../nucleo/descanso.ts';
 import { useHistorico, useHoje, usePesos, usePreferencias, useSeriesDaSessao, useSessaoAberta } from '../nucleo/ganchos.ts';
-import { capaDe, descreverFeitas, descreverSeries, disponivel, quando, serieCurta, unidadeDaCarga } from '../nucleo/plano.ts';
+import { capaDe, descreverFeitas, descreverSeries, disponivel, quando, serieCurta, treinoCom, unidadeDaCarga } from '../nucleo/plano.ts';
 import { ir, voltar } from '../nucleo/rotas.ts';
 import { DesenhoBarra, textoDaBarra } from '../ui/Anilhas.tsx';
 import { Cena } from '../ui/Cena.tsx';
 import { Erros, Musculos, OQueUsa } from '../ui/ComoFazer.tsx';
 import { Icone } from '../ui/Icone.tsx';
+import { FolhaSeries, contarSeries } from '../ui/Series.tsx';
 import { ListaTrocas } from '../ui/Trocas.tsx';
 import { Botao, BotaoIcone, Cabecalho, Confirmar, Esqueleto, Folha, Passo, Secao, Segmentos, Vazio, avisar, avisarErro } from '../ui/componentes.tsx';
 import { MiniExercicio, Passos, Topicos } from '../ui/pecas.tsx';
@@ -69,7 +69,7 @@ export default function TelaSessao() {
 }
 
 function EmAndamento({ sessao, prefs, aoSair }: { sessao: Sessao; prefs: Preferencias; aoSair: () => void }) {
-  const treino = treinoPorId(sessao.treino);
+  const treino = treinoCom(sessao.treino, prefs.series);
   const series = useSeriesDaSessao(sessao.id);
   const andamento = useAndamento(sessao.id);
   const [folha, setFolha] = useState<'lista' | 'terminar' | 'apagar' | null>(null);
@@ -255,7 +255,7 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
   const pesos = usePesos();
   const descansando = useDescanso((s) => s.fim !== null);
   const [rascunho, setRascunho] = useState<{ carga?: number; reps?: number }>({});
-  const [folha, setFolha] = useState<'trocar' | 'descanso' | 'barra' | null>(null);
+  const [folha, setFolha] = useState<'trocar' | 'series' | 'descanso' | 'barra' | null>(null);
   const [editando, setEditando] = useState<Serie | null>(null);
   const [extra, setExtra] = useState(false);
   const [contando, setContando] = useState<number | null>(null);
@@ -291,6 +291,10 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
   const aquecendo = levesFeitas.length < leves.length;
   const n = aquecendo ? levesFeitas.length : feitas.length;
   const acabou = !aquecendo && feitas.length >= item.series && !extra;
+
+  const casas = Math.max(item.series, feitas.length + (extra ? 1 : 0));
+  /** Até cinco cabem lado a lado. Mais que isso vira duas linhas. */
+  const colunas = casas > 5 ? Math.ceil(casas / 2) : casas;
 
   const ultima = feitas.filter((s) => s.exercicio === exercicio.id).at(-1);
   const plano = sugestao.series[n];
@@ -365,6 +369,9 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
         <button type="button" className="chip" onClick={() => setFolha('trocar')}>
           <Icone nome="trocar" tamanho={18} /> Trocar
         </button>
+        <button type="button" className="chip" onClick={() => setFolha('series')} aria-label={`${contarSeries(item.series)}. Mudar`}>
+          <Icone nome="treino" tamanho={18} /> {contarSeries(item.series)}
+        </button>
         <button type="button" className="chip" onClick={() => setFolha('descanso')} aria-label={`Descanso de ${formatarTempo(descansoDe(exercicio, prefs))}. Mudar`}>
           <Icone nome="relogio" tamanho={18} /> {formatarTempo(descansoDe(exercicio, prefs))}
         </button>
@@ -396,7 +403,7 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
             <h2 className="miudo">{anterior ? `Último treino, ${quando(anterior.data, hoje)}` : 'Séries de hoje'}</h2>
           )}
         </div>
-        <div className="sessao-celulas" style={{ '--n': aquecendo ? leves.length : Math.max(item.series, feitas.length + (extra ? 1 : 0)) } as CSSProperties}>
+        <div className="sessao-celulas" style={{ '--n': aquecendo ? leves.length : colunas } as CSSProperties}>
           {aquecendo
             ? leves.map((l, i) => {
                 const s = levesFeitas[i];
@@ -410,7 +417,7 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
                   </button>
                 );
               })
-            : Array.from({ length: Math.max(item.series, feitas.length + (extra ? 1 : 0)) }, (_, i) => {
+            : Array.from({ length: casas }, (_, i) => {
                 const s = feitas[i];
                 const antes = anterior?.series[i];
                 return (
@@ -530,6 +537,7 @@ function Atual({ sessao, prefs, item, exercicio, minhas, ultimaSerie, abreTreino
           )}
         />
       </Folha>
+      <FolhaSeries aberta={folha === 'series'} aoFechar={() => setFolha(null)} treino={sessao.treino} item={item} exercicio={exercicio.id} />
       <Folha aberta={folha === 'descanso'} aoFechar={() => setFolha(null)} titulo="Descanso entre séries">
         <p className="apoio">
           Para {exercicio.nomeCurto}, o ideal é de {formatarTempo(exercicio.descanso.min)} a {formatarTempo(exercicio.descanso.max)}.

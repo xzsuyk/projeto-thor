@@ -1,18 +1,34 @@
 /** Liga o plano de treino às escolhas da pessoa: trocas, dia da semana, músculos do treino. */
 import { EXERCICIOS } from '../dados/exercicios/index.ts';
 import { TREINOS } from '../dados/treinos.ts';
-import type { DataISO, Exercicio, ExercicioId, ItemTreino, MusculoId, Preferencias, Serie, Sessao, Treino, TreinoId } from '../dominio/tipos.ts';
+import type { ChaveSeries, DataISO, Exercicio, ExercicioId, ItemTreino, MusculoId, Preferencias, Serie, Sessao, Treino, TreinoId } from '../dominio/tipos.ts';
 import { diaSemana, diasEntre, formatarData, inicioSemana, somarDias } from '../logica/datas.ts';
 import { emLista, formatarKg, formatarNumero } from '../logica/texto.ts';
 
 type Trocas = Preferencias['trocas'];
+type SeriesEscolhidas = Preferencias['series'];
+
+export const chaveSeries = (treino: TreinoId, item: ItemTreino): ChaveSeries => `${treino}/${item.exercicio}`;
+
+const SEM_ESCOLHA: SeriesEscolhidas = {};
+const planos = new WeakMap<SeriesEscolhidas, Treino[]>();
+/** Os treinos com o número de séries que a pessoa escolheu. A mesma escolha devolve sempre os mesmos objetos. */
+export function planoCom(series: SeriesEscolhidas): Treino[] {
+  let plano = planos.get(series);
+  if (!plano) {
+    plano = TREINOS.map((t) => ({ ...t, itens: t.itens.map((i) => ({ ...i, series: series[chaveSeries(t.id, i)] ?? i.series })) }));
+    planos.set(series, plano);
+  }
+  return plano;
+}
+export const treinoCom = (id: TreinoId, series: SeriesEscolhidas): Treino => planoCom(series).find((t) => t.id === id)!;
 
 /** Exercício que a pessoa faz neste item, contando a troca permanente. */
 export const exercicioDoItem = (item: ItemTreino, trocas: Trocas): Exercicio => EXERCICIOS[trocas[item.exercicio] ?? item.exercicio];
 
 /** Item do plano a que um exercício pertence (o próprio, ou o que ele substitui). */
-export function acharNoPlano(id: ExercicioId, trocas: Trocas): { treino: Treino; item: ItemTreino }[] {
-  return TREINOS.flatMap((treino) => treino.itens.filter((item) => item.exercicio === id || trocas[item.exercicio] === id).map((item) => ({ treino, item })));
+export function acharNoPlano(id: ExercicioId, trocas: Trocas, series: SeriesEscolhidas = SEM_ESCOLHA): { treino: Treino; item: ItemTreino }[] {
+  return planoCom(series).flatMap((treino) => treino.itens.filter((item) => item.exercicio === id || trocas[item.exercicio] === id).map((item) => ({ treino, item })));
 }
 
 export const treinoDoDia = (data: DataISO): Treino | undefined => TREINOS.find((t) => t.diaSemana === diaSemana(data));
@@ -71,9 +87,10 @@ export function descreverSeries({ exercicio, series, faixa }: ItemTreino, curto 
   const un = faixa.unidade === 'segundos' ? (curto ? ' s' : ' segundos') : curto ? '' : ' repetições';
   // O búlgaro e as trocas dele são de perna. As outras podem ser de braço.
   const lado = faixa.porLado ? (exercicio === 'bulgaro' ? ' por perna' : ' por lado') : '';
-  if (faixa.max === null) return curto ? `${series} × perto da falha` : `${series} séries até perto da falha`;
+  const quantas = `${series} ${series === 1 ? 'série' : 'séries'}`;
+  if (faixa.max === null) return curto ? `${series} × perto da falha` : `${quantas} até perto da falha`;
   const igual = faixa.min === faixa.max;
-  return curto ? `${series} × ${igual ? faixa.min : `${faixa.min}–${faixa.max}`}${un}${lado}` : `${series} séries de ${igual ? faixa.min : `${faixa.min} a ${faixa.max}`}${un}${lado}`;
+  return curto ? `${series} × ${igual ? faixa.min : `${faixa.min}–${faixa.max}`}${un}${lado}` : `${quantas} de ${igual ? faixa.min : `${faixa.min} a ${faixa.max}`}${un}${lado}`;
 }
 
 /** "hoje", "ontem", "há 5 dias", "em 02/12" */

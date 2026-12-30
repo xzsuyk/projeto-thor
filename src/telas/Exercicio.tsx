@@ -3,18 +3,19 @@ import '../estilos/exercicio.css';
 import { salvarPreferencias } from '../banco/consultas.ts';
 import { EXERCICIOS } from '../dados/exercicios/index.ts';
 import { FOTOS_EXERCICIOS } from '../dados/fotos.ts';
-import { ALTERNATIVAS, REGRAS, TREINOS, treinoPorId } from '../dados/treinos.ts';
-import type { Exercicio, ExercicioId, ItemTreino, Preferencias } from '../dominio/tipos.ts';
+import { ALTERNATIVAS, REGRAS, TREINOS } from '../dados/treinos.ts';
+import type { Exercicio, ExercicioId, ItemTreino, Preferencias, TreinoId } from '../dominio/tipos.ts';
 import { NOMES_DIA } from '../logica/datas.ts';
 import { pontosDoExercicio } from '../logica/desempenho.ts';
 import { faixaPara, menorSubida, sugerirCarga } from '../logica/progressao.ts';
 import { formatarKg, formatarNumero, minuscula } from '../logica/texto.ts';
 import { mudarAndamento } from '../nucleo/andamento.ts';
 import { useHistorico, useHoje, usePesos, usePreferencias, useSessaoAberta } from '../nucleo/ganchos.ts';
-import { acharNoPlano, capaDe, descreverFeitas, descreverSeries, exercicioDoItem, quando, unidadeDaCarga } from '../nucleo/plano.ts';
+import { acharNoPlano, capaDe, descreverFeitas, descreverSeries, exercicioDoItem, quando, treinoCom, unidadeDaCarga } from '../nucleo/plano.ts';
 import { ir, voltar, type Rota } from '../nucleo/rotas.ts';
 import { Cena } from '../ui/Cena.tsx';
 import { Erros, Musculos, OQueUsa } from '../ui/ComoFazer.tsx';
+import { FolhaSeries } from '../ui/Series.tsx';
 import { Situacao, ListaTrocas } from '../ui/Trocas.tsx';
 import { Icone } from '../ui/Icone.tsx';
 import { Abas, Botao, BotaoIcone, Cabecalho, Esqueleto, Secao, Vazio, avisar, avisarErro } from '../ui/componentes.tsx';
@@ -75,14 +76,15 @@ export default function TelaExercicio({ rota }: { rota: Rota }) {
 function Conteudo({ exercicio, rota }: { exercicio: Exercicio; rota: Rota }) {
   const prefs = usePreferencias();
   const aberta = useSessaoAberta();
+  const [mudando, setMudando] = useState<TreinoId | null>(null);
   const [aba, setAba] = useState<Aba>(() => ABAS.find((a) => a.id === rota.busca.get('aba'))?.id ?? 'fazer');
   const mudar = (a: Aba): void => {
     setAba(a);
     history.replaceState(history.state, '', `#/exercicio/${exercicio.id}${a === 'fazer' ? '' : `?aba=${a}`}`);
   };
 
-  const lugares = prefs ? acharNoPlano(exercicio.id, prefs.trocas) : [];
-  const noTreinoAberto = aberta ? treinoPorId(aberta.treino).itens.findIndex((i) => lugares.some((l) => l.item === i)) : -1;
+  const lugares = prefs ? acharNoPlano(exercicio.id, prefs.trocas, prefs.series) : [];
+  const noTreinoAberto = aberta && prefs ? treinoCom(aberta.treino, prefs.series).itens.findIndex((i) => lugares.some((l) => l.item === i)) : -1;
 
   return (
     <main className="tela exercicio">
@@ -94,9 +96,15 @@ function Conteudo({ exercicio, rota }: { exercicio: Exercicio; rota: Rota }) {
       <header className="exercicio-nome">
         <h1 className="titulao">{exercicio.nomeCurto}</h1>
         {lugares.map(({ treino, item }) => (
-          <p key={treino.id} className="apoio">
-            {treino.nome}, {NOMES_DIA[treino.diaSemana].toLowerCase()}: {descreverSeries({ ...item, faixa: faixaPara(item, exercicio) })}
-          </p>
+          <div key={treino.id} className="exercicio-lugar">
+            <p className="apoio">
+              {treino.nome}, {NOMES_DIA[treino.diaSemana].toLowerCase()}: {descreverSeries({ ...item, faixa: faixaPara(item, exercicio) })}
+            </p>
+            <Botao variante="fantasma" tamanho="pequeno" aria-label={`Mudar séries de ${treino.nome}`} onClick={() => setMudando(treino.id)}>
+              Mudar séries
+            </Botao>
+            <FolhaSeries aberta={mudando === treino.id} aoFechar={() => setMudando(null)} treino={treino.id} item={item} exercicio={exercicio.id} />
+          </div>
         ))}
         {exercicio.outrosNomes.length > 0 && <p className="miudo">Também chamado de {outros(exercicio)}</p>}
         <Musculos exercicio={exercicio} />

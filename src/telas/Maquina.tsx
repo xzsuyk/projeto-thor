@@ -3,12 +3,11 @@ import '../estilos/maquinas.css';
 import { EQUIPAMENTOS } from '../dados/equipamentos.ts';
 import { EXERCICIOS } from '../dados/exercicios/index.ts';
 import { FOTOS_EQUIPAMENTOS } from '../dados/fotos.ts';
-import { TREINOS } from '../dados/treinos.ts';
 import type { EquipamentoId, Exercicio, Foto, Preferencias } from '../dominio/tipos.ts';
 import { faixaPara } from '../logica/progressao.ts';
 import { emLista } from '../logica/texto.ts';
 import { usePreferencias } from '../nucleo/ganchos.ts';
-import { capaDoEquipamento, descreverSeries, disponivel, exercicioDoItem } from '../nucleo/plano.ts';
+import { capaDoEquipamento, descreverSeries, disponivel, exercicioDoItem, planoCom } from '../nucleo/plano.ts';
 import { ir, type Rota } from '../nucleo/rotas.ts';
 import { Cena } from '../ui/Cena.tsx';
 import { Icone } from '../ui/Icone.tsx';
@@ -33,8 +32,8 @@ function formatoDas(fotos: readonly Foto[]): CSSProperties {
 }
 
 /** Treinos em que o exercício está de verdade, contando as trocas permanentes. */
-const noPlano = (ex: Exercicio, trocas: Preferencias['trocas']) =>
-  TREINOS.flatMap((treino) => treino.itens.filter((item) => exercicioDoItem(item, trocas).id === ex.id).map((item) => `${treino.nome}, ${descreverSeries({ ...item, faixa: faixaPara(item, ex) })}`));
+const noPlano = (ex: Exercicio, { trocas, series }: Preferencias) =>
+  planoCom(series).flatMap((treino) => treino.itens.filter((item) => exercicioDoItem(item, trocas).id === ex.id).map((item) => `${treino.nome}, ${descreverSeries({ ...item, faixa: faixaPara(item, ex) })}`));
 
 export default function Maquina({ rota }: { rota: Rota }) {
   const prefs = usePreferencias();
@@ -69,7 +68,7 @@ export default function Maquina({ rota }: { rota: Rota }) {
   const juntos = exemplo.equipamentos.filter((id) => id !== eq.id);
   const marca = prefs.equipamentos[eq.id];
 
-  const doPlano = usam.map((ex) => ({ ex, treinos: noPlano(ex, prefs.trocas) })).filter((x) => x.treinos.length);
+  const doPlano = usam.map((ex) => ({ ex, treinos: noPlano(ex, prefs) })).filter((x) => x.treinos.length);
   const outros = usam.filter((ex) => !doPlano.some((x) => x.ex === ex));
   const visiveis = todos || outros.length <= CURTA + 1 ? outros : outros.slice(0, CURTA);
 

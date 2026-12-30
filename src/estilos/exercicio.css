@@ -10,7 +10,9 @@
 .exercicio-nome { display: grid; gap: 8px; padding: 18px 0 20px; }
 .exercicio-nome .titulao { font-size: clamp(38px, 12vw, 54px); margin-bottom: 4px; text-wrap: balance; }
 .exercicio-nome .como-musculos { margin-top: 8px; }
-.exercicio-nome .botao { margin-top: 10px; }
+.exercicio-nome > .botao { margin-top: 10px; }
+.exercicio-lugar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exercicio-lugar .botao { flex: none; margin-right: -12px; }
 .exercicio > .abas { margin-top: 2px; }
 
 .exercicio-dica { margin-top: 26px; font-size: 24px; text-wrap: balance; color: var(--raio-claro); }
