@@ -1,0 +1,1 @@
+import{Ht as e,Ut as t}from"./index-CMNOpqtZ.js";var n=`thor.ultimoBackup`;function r(){try{let e=localStorage.getItem(n);return t(e)?e:null}catch{return null}}function i(e){try{localStorage.setItem(n,e)}catch{}}var a=(t,n)=>{let i=r()??n;return i?e(i,t):0};export{i as n,r,a as t};
