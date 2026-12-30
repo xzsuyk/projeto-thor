@@ -9,13 +9,38 @@ import type { Instantaneo } from './ritmo.ts';
 
 const RESPIRA = { inspira: 'Puxe o ar', solta: 'Solte o ar', prende: 'Segure o ar' } as const;
 
+/**
+ * Resolução que este aparelho aguenta sem engasgar. Fica guardada: sem isso, cada exercício aberto recomeçaria lento.
+ * A cada abertura do app tenta um degrau acima, para uma queda passageira não valer para sempre.
+ */
+const TETO = Math.min(devicePixelRatio, 2);
+const CHAVE_NITIDEZ = 'thor.nitidez';
+let nitidez = TETO;
+/** No mínimo de resolução e ainda lento: a sombra passa a ser refeita quadro sim, quadro não. */
+let sombraLeve = false;
+try {
+  const guardada = Number(localStorage.getItem(CHAVE_NITIDEZ));
+  if (guardada >= 1) nitidez = Math.min(TETO, guardada + 0.25);
+} catch {
+  /* sem armazenamento: começa no máximo */
+}
+function baixarNitidez(media: number): void {
+  if (nitidez <= 1) sombraLeve = true;
+  nitidez = Math.max(1, nitidez - (media > 0.033 ? 0.5 : 0.25));
+  try {
+    localStorage.setItem(CHAVE_NITIDEZ, String(nitidez));
+  } catch {
+    /* só não lembra na próxima vez */
+  }
+}
+
 /** Desenha no máximo a 60 quadros por segundo e só com o visor na tela. */
 function Motor({ palco, visivel }: { palco: RefObject<Palco | null>; visivel: boolean }) {
   const advance = useThree((s) => s.advance);
   const tamanho = useThree((s) => s.size);
   const setDpr = useThree((s) => s.setDpr);
   const antes = useRef(0);
-  const medida = useRef({ n: 0, soma: 0, dpr: Math.min(devicePixelRatio, 2) });
+  const medida = useRef({ n: -15, soma: 0 });
   useEffect(() => palco.current?.redesenhar(), [tamanho, palco]);
   useEffect(() => {
     if (!visivel) return;
@@ -31,18 +56,21 @@ function Motor({ palco, visivel }: { palco: RefObject<Palco | null>; visivel: bo
     r = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(r);
   }, [visivel, advance]);
-  useFrame(() => {
+  useFrame(({ gl }) => {
     const agora = performance.now();
     const dt = antes.current ? Math.min(0.1, (agora - antes.current) / 1000) : 1 / 60;
     antes.current = agora;
     palco.current?.quadro(dt);
     // Celular lento: baixa a resolução aos poucos em vez de engasgar.
     const m = medida.current;
-    m.soma += dt;
-    if (++m.n === 50) {
-      if (m.soma / 50 > 0.0225 && m.dpr > 1) {
-        m.dpr = Math.max(1, m.dpr - 0.25);
-        setDpr(m.dpr);
+    gl.shadowMap.autoUpdate = !sombraLeve;
+    if (sombraLeve && m.n % 2 === 0) gl.shadowMap.needsUpdate = true;
+    // Os primeiros quadros montam a cena e não contam.
+    if (m.n >= 0) m.soma += dt;
+    if (++m.n === 25) {
+      if (m.soma / 25 > 0.0225 && (nitidez > 1 || !sombraLeve)) {
+        baixarNitidez(m.soma / 25);
+        setDpr(nitidez);
         palco.current?.redesenhar();
       }
       m.n = 0;
@@ -201,7 +229,7 @@ export function Visor({ id, altura, capa, controles = false, pausaApos, soEquipa
           <Canvas
             key={tentativa}
             frameloop="never"
-            dpr={Math.min(devicePixelRatio, 2)}
+            dpr={nitidez}
             shadows={{ type: PCFShadowMap }}
             camera={{ fov: 26, near: 0.05, far: 40 }}
             gl={{ antialias: true, alpha: false, stencil: false, powerPreference: 'high-performance' }}
