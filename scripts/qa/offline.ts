@@ -1,12 +1,12 @@
 /**
  * Confere o build de verdade: instala o service worker, corta a internet e abre o app de novo.
- * Uso: npm run build, depois npm run preview (porta 4173), depois node scripts/qa/offline.ts
+ * Uso: npm run build, depois npm run preview (porta 4173), depois node scripts/qa/offline.ts [endereço publicado]
  */
 import { mkdirSync, rmdirSync, statSync } from 'node:fs';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { chromium, type Page } from 'playwright-core';
 
-const BASE = 'http://localhost:4173/';
+const BASE = process.argv.slice(2).find((a) => a.startsWith('http')) ?? 'http://localhost:4173/';
 const ROTAS = ['hoje', 'treino', 'treino/superior-b', 'exercicio/leg-press', 'exercicio/graviton', 'exercicio/crossover', 'exercicio/afundo-halteres', 'maquinas', 'maquina/smith', 'maquina/hack?ver=3d', 'comida', 'compras', 'progresso', 'biblioteca', 'ajustes', 'creditos'];
 
 const TRAVA = '.tmp/foto.trava';
