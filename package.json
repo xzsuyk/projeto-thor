@@ -1,0 +1,41 @@
+{
+  "name": "projeto-thor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "App de treino e alimentação com exercícios em 3D. Funciona offline e guarda tudo no aparelho.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "tipos": "tsc --noEmit",
+    "teste": "vitest run",
+    "publicar": "node scripts/publicar.ts",
+    "manequim": "node scripts/manequim/gerar.ts",
+    "qa3d": "node scripts/qa/fotografar.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

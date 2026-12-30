@@ -1,0 +1,12 @@
+.trocas { display: grid; gap: 20px; }
+.trocas h3 { color: var(--texto-2); font-size: 15px; margin-bottom: 2px; }
+.trocas .item > .cresce > span { display: block; }
+.trocas .item > svg { transition: transform 200ms var(--mola); }
+.trocas .aberta .item > svg { transform: rotate(180deg); }
+.troca-situacao { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: var(--texto-3); font-size: 13.5px; line-height: 1.35; }
+.trocas .item .troca-situacao { display: block; }
+.trocas .troca-situacao svg { display: inline; vertical-align: -3px; }
+.troca-situacao.sim { color: var(--bom); }
+.troca-situacao.nao { color: var(--alerta); }
+.troca-acoes { padding: 0 0 16px 78px; animation: entrar 220ms var(--mola); }
+.troca-acoes > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

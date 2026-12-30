@@ -1,0 +1,62 @@
+.ajustes-lembrete { display: grid; gap: 6px; justify-items: start; margin: 4px 0 18px; }
+.ajustes-lembrete .botao { margin-top: 8px; }
+.ajustes-alerta { color: var(--alerta); }
+.ajustes-erro { display: flex; gap: 10px; color: var(--ruim); font-weight: 600; font-size: 15px; }
+.ajustes-erro svg { flex: none; }
+.ajustes-comuns { display: flex; gap: 8px; }
+.ajustes-comuns .chip { flex: 1; justify-content: center; min-height: 44px; padding: 0 8px; font-variant-numeric: tabular-nums; }
+
+/* Valor que se toca para mudar. Em lista: nome à esquerda, número à direita. */
+.ajustes-valor { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 10px 0; text-align: left; transition: background-color 140ms, opacity 140ms; }
+.ajustes-valor:active { opacity: 0.65; }
+.ajustes-valor .nome { display: block; font-weight: 660; }
+.ajustes-valor .miudo { display: block; margin-top: 2px; }
+.ajustes-valor .numero { word-spacing: 0.06em; font-size: 28px; color: var(--raio); white-space: nowrap; }
+
+/* Ficha: placa única dividida por linhas, com os números grandes. */
+.ajustes-ficha { display: grid; grid-template-columns: 1.18fr 1fr; gap: 1px; overflow: hidden; border-radius: var(--canto); background: var(--linha); }
+.ajustes-ficha .ajustes-valor { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 13px 16px 15px; background: var(--placa); }
+.ajustes-ficha .ajustes-valor:active, .ajustes-trio .ajustes-valor:active { opacity: 1; background: var(--placa-2); }
+.ajustes-ficha .largo { grid-column: 1 / -1; }
+.ajustes-ficha .cresce, .ajustes-trio .cresce { flex: none; }
+.ajustes-ficha .nome, .ajustes-trio .nome { color: var(--texto-2); font-size: 14px; font-weight: 560; }
+.ajustes-ficha .numero, .ajustes-trio .numero { font-size: 33px; color: var(--texto); }
+.ajustes-ficha .largo:first-child .numero { font-size: 60px; }
+.ajustes-ficha .largo:last-child { flex-direction: row; align-items: center; }
+.ajustes-ficha .largo .subtitulo { min-width: 0; }
+
+.ajustes-trio { display: grid; grid-template-columns: 1.25fr 1fr 0.9fr; gap: 1px; overflow: hidden; border-radius: var(--canto); background: var(--linha); }
+.ajustes-trio .ajustes-valor { flex-direction: column; align-items: flex-start; gap: 8px; padding: 13px 8px 15px 14px; background: var(--placa); }
+
+.ajustes-marcadas { font-size: 30px; }
+.ajustes-marcadas small { margin-left: 7px; }
+.ajustes-dados { display: grid; gap: 18px; }
+.ajustes-troca { display: flex; align-items: center; gap: 10px; }
+.ajustes-troca .item { flex: 1; min-width: 0; }
+.ajustes-espaco { margin-top: 14px; }
+.ajustes-espaco .botao { padding-inline: 0; }
+.ajustes-sobre { margin-top: 30px; border-top: 1px solid var(--linha); }
+
+.ajustes-modo { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 14px 16px 15px; border-radius: 16px; text-align: left; background: var(--placa-2); box-shadow: inset 0 0 0 1px var(--linha); transition: box-shadow 160ms; }
+.ajustes-modo .apoio { display: block; margin-top: 3px; }
+.ajustes-modo .bolinha { width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--linha-forte); transition: box-shadow 160ms; }
+.ajustes-modo[aria-checked='true'] { box-shadow: inset 0 0 0 2px var(--raio); }
+.ajustes-modo[aria-checked='true'] .bolinha { box-shadow: inset 0 0 0 7px var(--raio); }
+
+/* ---------- créditos ---------- */
+.creditos-aviso { margin-top: 10px; font-size: 19px; font-weight: 600; font-stretch: 94%; line-height: 1.38; }
+.creditos-aviso + .apoio { margin-top: 10px; }
+.creditos-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.creditos-links a, .creditos summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--raio); font-weight: 650; font-size: 15px; }
+.creditos summary { gap: 8px; list-style: none; cursor: pointer; }
+.creditos summary::-webkit-details-marker { display: none; }
+.creditos summary svg { transition: transform 200ms var(--mola); }
+.creditos details[open] summary svg { transform: rotate(180deg); }
+.creditos-licenca { white-space: pre-wrap; overflow-wrap: anywhere; }
+.creditos-fonte { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 14.5px; }
+.creditos-fonte span:last-child { flex: none; max-width: 52%; text-align: right; color: var(--texto-2); }
+.creditos-total { margin: 4px 0 10px; font-size: 46px; }
+.creditos-total small { font-size: 17px; margin-left: 8px; }
+.creditos-foto { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px 0 6px; content-visibility: auto; contain-intrinsic-height: auto 118px; }
+.creditos-foto img { width: 96px; height: 96px; border-radius: 14px; object-fit: cover; background: var(--placa-2); }
+.creditos-foto .apoio { margin-top: 2px; font-size: 14.5px; overflow-wrap: anywhere; }

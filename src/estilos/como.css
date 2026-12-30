@@ -1,0 +1,24 @@
+.como-musculos { display: grid; gap: 6px; }
+.como-musculos > div { display: grid; grid-template-columns: 10px 74px 1fr; align-items: baseline; }
+.como-musculos > div::before { content: ''; width: 5px; height: 15px; align-self: start; margin-top: 4px; border-radius: 2px; background: var(--musculo-2); }
+.como-musculos .principal::before { background: var(--musculo); }
+.como-musculos dt { color: var(--texto-3); font-size: 14px; }
+.como-musculos dd { font-weight: 600; }
+
+.como-erros li { display: grid; gap: 6px; padding: 14px 0; }
+.como-erros li:first-child { padding-top: 0; }
+.como-erros p { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+.como-erros svg { margin-top: 1px; }
+.como-erros .erro svg { color: var(--ruim); }
+.como-erros .certo { color: var(--texto-2); }
+.como-erros .certo svg { color: var(--bom); }
+
+.como-usa { gap: 14px; }
+.como-usa article { width: 252px; }
+.como-usa article.so { width: 100%; }
+.como-usa a { display: block; margin-bottom: 12px; }
+.como-usa a > span { display: block; }
+.como-usa img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--canto); background: var(--placa-2); }
+.como-usa .so img { aspect-ratio: 16 / 10; }
+.como-usa .credito { margin: 5px 0 8px; font-size: 11.5px; color: var(--texto-3); }
+.como-usa .miudo { margin-top: 3px; }

@@ -1,0 +1,89 @@
+.sessao.tela { padding-bottom: calc(var(--seguro-baixo) + 300px); }
+.sessao-topo { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; min-height: calc(50px + var(--seguro-alto)); padding: var(--seguro-alto) 4px 0; margin-inline: calc(var(--margem) * -1); background: var(--fundo); }
+.sessao-topo nav { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.sessao-topo nav button { flex: 1; min-width: 0; height: 46px; display: grid; align-items: center; }
+.sessao-topo nav i { height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--raio) calc(var(--p) * 100%), var(--placa-3) 0); transition: height 200ms var(--mola); }
+.sessao-topo nav [aria-current] i { height: 11px; border-radius: 4px; }
+.sessao-tempo { flex: none; margin-left: 8px; font-variant-numeric: tabular-nums; color: var(--texto-2); }
+
+.sessao-heroi { position: relative; height: clamp(190px, 31dvh, 290px); }
+.sessao-heroi::after { content: ''; position: absolute; inset: auto 0 0; height: 62%; pointer-events: none; background: linear-gradient(transparent, rgb(11 16 23 / 0.78) 62%, var(--fundo)); }
+.sessao-heroi:has(.cheio) { position: static; }
+.sessao-heroi:has(.cheio)::after, .sessao-heroi:has(.cheio) .sessao-nome { display: none; }
+.sessao-nome { position: absolute; z-index: 2; inset: auto var(--margem) 6px; pointer-events: none; }
+.sessao-nome .titulo { font-size: 34px; text-wrap: balance; }
+.sessao-nome .apoio { margin-top: 4px; }
+
+.sessao-atalhos { padding-block: 8px; }
+.sessao-atalhos .chip { color: var(--texto); }
+.sessao-atalhos .chip svg { color: var(--raio); }
+
+.sessao-recado { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; margin: 6px 0 4px; color: var(--texto-2); font-size: 15px; }
+.sessao-recado svg { color: var(--texto-3); align-self: start; }
+.sessao-recado p { grid-column: 2 / -1; }
+.sessao-recado:has(.botao) p { grid-column: 2; }
+.sessao-recado.subir { color: var(--texto); }
+.sessao-recado.subir svg { color: var(--bom); }
+.sessao-recado.alerta svg, .sessao-recado.baixar svg, .alerta { color: var(--alerta); }
+
+.sessao-placar { margin-top: 12px; }
+.sessao-placar > .linha { min-height: 26px; }
+.sessao-placar h2 { font-size: 16px; line-height: 1.3; }
+.sessao-placar .botao { --alt: 34px; margin-right: -12px; }
+.sessao-celulas { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin-top: 2px; }
+.sessao-celulas .antes { display: block; margin: 2px 0 6px; text-align: center; color: var(--texto-2); font-size: 14.5px; font-weight: 600; font-stretch: 78%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.celula { display: grid; place-content: center; justify-items: center; gap: 2px; width: 100%; height: 66px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--linha); color: var(--texto-3); }
+.celula .numero { font-size: 24px; }
+.celula .miudo { font-size: 12.5px; font-stretch: 84%; white-space: nowrap; }
+.celula.agora { box-shadow: inset 0 0 0 2px var(--raio); color: var(--raio); background: var(--raio-fraco); }
+.celula.feita { background: var(--placa-2); box-shadow: none; color: var(--texto); }
+.celula.feita .numero { font-size: 30px; }
+.celula.feita .miudo { color: var(--texto-2); }
+.celula.feita:active { background: var(--placa-3); }
+
+.sessao-feito { margin-top: 18px; }
+.sessao-feito .forte { display: flex; align-items: center; gap: 8px; }
+.sessao-feito svg { color: var(--bom); }
+
+.sessao-passos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sessao-passos .passo { grid-template-columns: 46px 1fr 46px; }
+.sessao-passos .passo button { height: 74px; }
+.sessao-passos > :not(.passo) { grid-column: 1 / -1; }
+.sessao-barra { display: flex; align-items: center; gap: 12px; min-height: 44px; text-align: left; font-weight: 640; font-size: 15.5px; color: var(--texto); }
+.sessao-barra svg { color: var(--raio); flex: none; }
+
+.sessao-como { margin-top: 26px; padding-top: 4px; border-top: 1px solid var(--linha); scroll-margin-top: 60px; }
+
+.sessao-acao { position: fixed; z-index: 28; inset: auto 0 0; max-width: 620px; margin: auto; padding: 26px var(--margem) calc(var(--seguro-baixo) + 14px); background: linear-gradient(transparent, var(--fundo) 24px); }
+.sessao-descanso { margin: 0 calc(var(--margem) * -1) 12px; padding: 14px var(--margem) 14px; background: var(--placa); border-radius: 20px 20px 0 0; box-shadow: 0 -14px 34px rgb(0 0 0 / 0.4); }
+.sessao-acao:has(.sessao-descanso) { padding-top: 0; background: var(--placa); border-radius: 20px 20px 0 0; }
+.sessao-recorde { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--raio-claro); }
+.sessao-recorde svg { color: var(--raio); flex: none; }
+.sessao-reserva { display: grid; gap: 8px; margin-bottom: 12px; }
+.sessao-reserva .miudo { color: var(--texto-2); }
+.sessao-reserva > div { display: flex; gap: 8px; }
+.sessao-reserva .chip { flex: 1; justify-content: center; min-height: 44px; padding: 0 4px; border-radius: 12px; background: var(--placa-3); font-size: 16px; }
+.sessao-reserva .chip:last-child { flex: 1.9; font-size: 14.5px; }
+.sessao-reserva .chip[aria-pressed='true'] { background: var(--raio); }
+.sessao-relogio { display: flex; align-items: flex-end; gap: 8px; }
+.sessao-relogio > div { flex: 1; min-width: 0; }
+.sessao-seguir { white-space: nowrap; }
+.sessao-seguir b { margin-left: 10px; font-weight: 650; color: var(--texto); }
+.sessao-relogio .numero { font-size: 68px; line-height: 0.86; }
+.sessao-relogio .chip { min-height: 46px; background: var(--placa-3); color: var(--texto); border-radius: 12px; padding: 0 13px; }
+.sessao-barra-tempo { display: block; height: 6px; margin-top: 14px; border-radius: 99px; background: var(--placa-3); overflow: hidden; }
+.sessao-barra-tempo::after { content: ''; display: block; height: 100%; border-radius: inherit; background: var(--raio); transform-origin: left; animation: esvaziar var(--total) linear var(--passou) both; }
+@keyframes esvaziar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .sessao-barra-tempo::after { animation-duration: var(--total) !important; } }
+.sessao-cronometro { margin: 0 calc(var(--margem) * -1) calc(-14px - var(--seguro-baixo)); padding: 24px var(--margem) calc(14px + var(--seguro-baixo)); background: var(--placa); border-radius: 20px 20px 0 0; text-align: center; }
+.sessao-cronometro .numero { font-size: 128px; }
+.sessao-cronometro .apoio { margin: 6px 0 18px; }
+
+.sessao-lista .cresce > span { display: block; }
+.sessao-lista .segmentos { margin-top: 8px; max-width: 170px; }
+.sessao-lista .atual .forte { color: var(--raio); }
+.botao.sessao-apagar { color: var(--ruim); }
+.sessao-tempos { display: flex; flex-wrap: wrap; gap: 8px; }
+.apoio + .sessao-tempos { margin-top: 16px; }
+.sessao-total { font-size: 56px; }
+.sessao-desenho { display: grid; place-items: center; height: 172px; padding-bottom: 26px; border-radius: var(--canto); background: var(--placa-2); overflow: hidden; }

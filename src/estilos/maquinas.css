@@ -1,0 +1,58 @@
+.maquinas-topo { padding-top: calc(var(--seguro-alto) + 26px); }
+.maquinas-topo .apoio { margin-top: 12px; max-width: 34em; }
+.maquinas-topo .numero { font-size: 46px; }
+.maquinas-topo .linha { align-items: baseline; }
+.maquinas-topo .numero small { font-size: 17px; margin-left: 8px; }
+.maquinas-regua { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 20px 0 12px; }
+.maquinas-regua i { flex: 1; height: 34px; border-radius: 3px; background: var(--placa-3); transition: height 260ms var(--mola), background-color 200ms; }
+.maquinas-regua .tem { background: var(--raio); }
+.maquinas-regua .nao { height: 12px; background: var(--ruim); }
+
+/* Ao rolar, a busca sai e os filtros ficam. */
+.maquinas-filtro .rolo { position: relative; }
+.maquinas-filtro { position: sticky; z-index: 10; top: calc(var(--seguro-alto) - 62px); margin-top: 18px; padding: 6px var(--margem) 10px; background: var(--fundo); }
+.maquinas-busca { position: relative; margin-bottom: 14px; }
+.maquinas-busca > svg { position: absolute; left: 15px; top: 14px; color: var(--texto-3); pointer-events: none; }
+.maquinas-busca .campo { height: 48px; min-height: 48px; padding: 0 50px 0 46px; }
+.maquinas-busca .botao-icone { position: absolute; right: 1px; top: 1px; }
+.maquinas-busca .campo::placeholder { color: var(--texto-3); }
+.maquinas-filtro .chip { min-height: 44px; }
+.maquinas-risco { width: 1px; margin: 10px 2px; background: var(--linha-forte); }
+
+.maquinas > .cartao { display: flex; margin-top: 12px; }
+.maquinas-secao { margin-top: 14px; }
+.maquinas-secao + .maquinas-secao { margin-top: 34px; }
+.maquinas-parede { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin-top: 12px; }
+.maquinas-item { display: flex; flex-direction: column; min-width: 0; }
+.maquinas-item.larga { grid-column: 1 / -1; }
+.maquinas-foto { position: relative; display: block; overflow: hidden; border-radius: var(--canto); background: var(--placa); aspect-ratio: 3 / 4; }
+.maquinas-item.larga .maquinas-foto { aspect-ratio: 3 / 2; }
+.maquinas-item.alta .maquinas-foto { aspect-ratio: 1 / 1.04; }
+.maquinas-foto img { width: 100%; height: 100%; object-fit: cover; transition: opacity 200ms, filter 200ms; }
+.maquinas-foto .desenho { object-fit: contain; }
+.maquinas-foto .miudo { position: absolute; left: 14px; bottom: 12px; color: var(--texto-2); }
+.maquinas-item.falta .maquinas-foto img { opacity: 0.32; filter: grayscale(1); }
+.maquinas-pe { display: flex; flex-direction: column; flex: 1; gap: 10px; padding-top: 10px; }
+.maquinas-pe a { display: block; min-width: 0; }
+.maquinas-item.larga .maquinas-pe { flex-direction: row; align-items: center; }
+.maquinas-nome { display: block; font-size: 17.5px; font-weight: 700; font-stretch: 86%; line-height: 1.15; }
+.maquinas-pe .miudo { display: block; margin-top: 3px; }
+.maquinas-pe .chip { flex: 1; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 12px; }
+.maquinas-fim { margin-top: 40px; display: grid; gap: 12px; text-align: center; }
+.maquinas-credito { margin-top: 28px; text-align: center; }
+.maquinas-credito a { display: inline-block; padding: 12px 4px; }
+
+/* ---------- um aparelho ---------- */
+.maquina-ver { display: grid; gap: 14px; margin-top: 4px; }
+.maquina-ver > * { min-width: 0; }
+.maquina-ver .visor { margin-inline: calc(var(--margem) * -1); }
+/* Cada conjunto de fotos usa o formato em que o aparelho aparece inteiro. */
+.maquina-fotos img { aspect-ratio: var(--formato) !important; object-fit: var(--encaixe) !important; }
+.maquina-nome { margin-top: 26px; }
+.maquina-nome .titulo { font-size: 38px; line-height: 0.96; }
+.maquina-nome .apoio { margin: 8px 0 12px; }
+.maquina-serve { margin-bottom: 8px; font-size: 17.5px; line-height: 1.42; }
+.maquina-nome .chip { flex: 1; justify-content: center; min-height: 52px; border-radius: 14px; font-size: 16px; }
+.maquina-cuidados { display: grid; gap: 14px; }
+.maquina-cuidados li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+.maquina-cuidados svg { margin-top: 1px; color: var(--alerta); }

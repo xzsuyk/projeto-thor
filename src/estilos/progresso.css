@@ -1,0 +1,143 @@
+.progresso-nome { padding: calc(var(--seguro-alto) + 18px) 0 6px; }
+.progresso-topo { position: sticky; top: 0; z-index: 20; padding: calc(var(--seguro-alto) + 6px) var(--margem) 8px; background: linear-gradient(var(--fundo) 86%, transparent); }
+.progresso-topo .abas button { font-size: 14.5px; font-stretch: 80%; padding: 0; }
+
+@media (max-width: 380px) { .progresso-topo .abas button { font-size: 14px; font-stretch: 74%; } }
+/* ---------- gráfico ---------- */
+.grafico { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.grafico:focus-visible { outline-offset: -2px; }
+.grafico text { fill: var(--texto-3); font-size: 12.5px; font-weight: 560; font-stretch: 86%; font-variant-numeric: tabular-nums; }
+.grafico text.nota { fill: var(--texto); font-size: 14px; font-weight: 680; paint-order: stroke; stroke: var(--fundo); stroke-width: 4px; stroke-linejoin: round; }
+.grafico .grade { stroke: var(--linha); stroke-width: 1; }
+.grafico .mira { stroke: var(--texto-3); stroke-width: 1; }
+.grafico path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.grafico .tinta { stroke: var(--raio); stroke-width: 2.5; }
+.grafico .tinta.segunda { stroke: var(--texto-3); stroke-width: 2; }
+.grafico .previsao { fill: none; stroke: var(--raio); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.8; }
+.grafico .corredor, .grafico .leque { fill: var(--raio); fill-opacity: 0.13; }
+.grafico .alvo { fill: var(--bom); opacity: 0.08; }
+.grafico .risco { fill: var(--bom); opacity: 0.2; }
+.grafico .ponto { fill: var(--raio); }
+.grafico .ponto.segundo { fill: var(--texto-3); }
+.grafico .ponto.lido { fill: var(--texto); stroke: var(--fundo); stroke-width: 3; }
+.grafico .solto { fill: var(--texto-3); opacity: 0.75; }
+.fagulha { flex: none; }
+.fagulha polyline { fill: none; stroke: var(--texto-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fagulha circle { fill: var(--raio); }
+
+/* ---------- número que acompanha o dedo ---------- */
+.progresso-leitura { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 16px 0 10px; }
+.progresso-leitura .numero { font-size: 76px; font-variant-numeric: normal; }
+.progresso-leitura .numero.medio { font-size: 34px; }
+.progresso-leitura .miudo { margin-top: 6px; }
+.progresso-leitura .fim { text-align: right; }
+.progresso-leitura.dois { display: grid; grid-template-columns: 1fr 1fr; }
+.progresso-leitura.dois .numero { font-size: 52px; white-space: nowrap; }
+.progresso-leitura.dois .numero small { font-size: 0.42em; }
+.progresso-leitura .dia { grid-column: 1 / -1; margin-top: -4px; color: var(--texto-2); }
+.progresso .chave, .progresso-chave span { display: inline-flex; align-items: center; gap: 7px; }
+.progresso-chave { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.progresso .traco { width: 14px; height: 3px; border-radius: 9px; background: var(--raio); }
+.progresso .traco.segundo { background: var(--texto-3); }
+.progresso .bolinha { width: 6px; height: 6px; border-radius: 9px; background: var(--texto-3); }
+.progresso .mancha { width: 14px; height: 10px; border-radius: 3px; background: rgb(122 215 255 / 0.22); }
+
+.progresso-frase { display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+.progresso-frase .apoio { margin-top: 2px; }
+.progresso-chegada .numero { font-size: 38px; white-space: nowrap; }
+.progresso-chegada .miudo { margin-top: 6px; }
+.progresso-aviso { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 14px; }
+.progresso-aviso svg { color: var(--alerta); margin-top: 1px; }
+.progresso-semana { margin-bottom: 20px; }
+.progresso-pesagem { min-height: 52px; }
+.progresso-pesagem .numero { font-size: 24px; }
+.progresso-pesagem .botao-icone { margin-right: -12px; }
+
+/* ---------- cargas ---------- */
+.progresso-seletor { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 12px; text-align: left; border-radius: 16px; transition: opacity 140ms; }
+.progresso-seletor:active { opacity: 0.65; }
+.progresso-seletor .cresce > span { display: block; }
+.progresso-seletor .miudo { margin-top: 3px; }
+.progresso-seletor > svg { color: var(--raio); margin-right: 4px; }
+.progresso-escolhido { color: var(--raio); }
+.progresso-vazio { margin-top: 14px; }
+.progresso-vazio > img { width: calc(100% + 2 * var(--margem)); height: 40dvh; object-fit: cover; margin-bottom: 16px; }
+.progresso-vazio .apoio { margin-top: 6px; }
+.progresso-atalho { color: var(--raio); padding: 12px 0; margin: -12px 0; }
+.progresso-dia { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; padding: 13px 0; }
+.progresso-dia .forte { display: block; font-variant-numeric: tabular-nums; }
+.progresso-nivel { font-size: clamp(34px, 11vw, 46px); }
+.progresso-degraus { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 14px 0 8px; }
+.progresso-degraus i { height: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--raio) calc(var(--p) * 100%), var(--placa-3) 0); }
+.progresso-degraus.fino { margin: 9px 0 0; max-width: 240px; }
+.progresso-degraus.fino i { height: 5px; border-radius: 2px; }
+
+/* ---------- desempenho ---------- */
+.progresso-indice { margin-top: 14px; }
+.progresso-indice > .linha .numero { font-size: 104px; line-height: 0.84; font-variant-numeric: normal; }
+.progresso-indice > .linha .miudo { margin-top: 3px; }
+.progresso-barra { display: flex; gap: 3px; margin: 20px 0 6px; }
+.progresso-barra i { flex: 1 1 0; height: 22px; border-radius: 4px; background: linear-gradient(90deg, var(--raio) calc(var(--p) * 100%), var(--placa-3) 0); }
+.progresso-parte { display: flex; gap: 14px; padding: 13px 0; }
+.progresso-parte > .numero { width: 50px; font-size: 32px; }
+.progresso-corpo { position: relative; }
+/* Pausa e câmera lenta não servem para o atleta parado. */
+.progresso-corpo .controles .grupo:first-child { display: none; }
+.progresso-corpo .controles { justify-content: center; }
+.progresso-escala { position: absolute; z-index: 1; left: var(--margem); top: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.progresso-escala i { width: 72px; height: 8px; border-radius: 9px; background: linear-gradient(90deg, rgb(255 81 67 / 0.12), var(--musculo)); }
+.progresso-semanas { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 6px; text-align: center; }
+.progresso-semanas p span { display: block; }
+.progresso-semanas button:disabled { opacity: 0.35; }
+.progresso-grupo summary { display: grid; grid-template-columns: 1fr auto 46px; align-items: center; gap: 9px 10px; padding: 12px 0 14px; list-style: none; cursor: pointer; }
+.progresso-grupo summary::-webkit-details-marker { display: none; }
+.progresso-grupo .nome { font-weight: 640; }
+.progresso-grupo .estado { display: inline-flex; align-items: center; gap: 5px; color: var(--texto-2); }
+.progresso-grupo .numero { font-size: 25px; text-align: right; }
+.progresso-grupo .regua { position: relative; grid-column: 1 / -1; height: 12px; border-radius: 4px; background: var(--placa); }
+.progresso-grupo .regua i { position: absolute; border-radius: 4px; }
+.progresso-grupo .ideal { inset-block: 0; background: var(--placa-3); }
+.progresso-grupo .feito { left: 0; top: 3px; height: 6px; border-radius: 0 4px 4px 0; background: var(--musculo); transition: width 300ms var(--mola); }
+.progresso-grupo ul { display: grid; gap: 8px; padding: 0 0 14px; }
+.progresso-grupo li { display: flex; justify-content: space-between; gap: 12px; }
+.progresso-grade { display: grid; grid-template-columns: 44px repeat(12, 1fr); gap: 4px; margin-top: 14px; }
+.progresso-grade > div { display: grid; grid-template-rows: repeat(4, 26px) 18px; gap: 4px; min-width: 0; }
+.progresso-grade .nomes { align-items: center; }
+.progresso-grade i { border-radius: 6px; }
+.progresso-grade div > .miudo { overflow: visible; white-space: nowrap; }
+.progresso-grade .feito, .progresso .quadro.feito { background: var(--raio); }
+.progresso-grade .perdido, .progresso .quadro.perdido { background: var(--placa-3); }
+.progresso-grade .futuro, .progresso-grade .hoje, .progresso .quadro.futuro { box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
+.progresso-grade .antes { background: var(--placa); }
+.progresso .quadro { width: 13px; height: 13px; border-radius: 4px; }
+.progresso-linha-nivel .miudo { display: block; margin-top: 2px; }
+.progresso-linha-nivel .numero { font-size: 32px; }
+
+/* ---------- fotos ---------- */
+.progresso-palco { margin-top: 12px; }
+.progresso-quadro { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; max-height: 62dvh; overflow: hidden; background: var(--placa); }
+.progresso-quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.progresso-pose { position: relative; height: 58dvh; max-height: 540px; }
+.progresso-pose > div:last-child { position: absolute; inset: auto 0 0; padding: 60px var(--margem) 4px; text-align: center; pointer-events: none; background: linear-gradient(transparent, var(--fundo) 64%); }
+.progresso-quadro .frente { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.progresso-quadro .divisor { position: absolute; inset-block: 0; left: var(--corte); width: 56px; margin-left: -28px; display: grid; place-items: center; touch-action: none; cursor: ew-resize; }
+.progresso-quadro .divisor::before { content: ''; position: absolute; inset-block: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--texto); }
+.progresso-quadro .divisor span { position: relative; display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--texto); color: var(--fundo); }
+.progresso-quadro .divisor svg { margin: 0 -2px; stroke-width: 2.6; }
+.progresso-quadro .etiqueta { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: rgb(11 16 23 / 0.82); font-weight: 680; font-size: 15px; }
+.progresso-quadro .etiqueta.direita { left: auto; right: 12px; }
+.progresso-mural { display: grid; grid-template-columns: 52px repeat(3, 1fr); gap: 8px; align-items: center; }
+.progresso-mural > .miudo { text-align: center; }
+.progresso-mural .mes span { display: block; }
+.progresso-mural button, .progresso-mural .sem { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--placa); }
+.progresso-mural .sem { opacity: 0.5; }
+.progresso-mural .falta { display: grid; place-items: center; color: var(--raio); background: none; box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
+.progresso-mural img, .progresso-escolha img { width: 100%; height: 100%; object-fit: cover; }
+.progresso-mural .conta { position: absolute; right: 6px; top: 6px; min-width: 22px; padding: 1px 6px; border-radius: 7px; background: rgb(11 16 23 / 0.82); font-size: 13px; font-weight: 680; }
+.progresso-escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+.progresso-escolha button { display: grid; gap: 6px; justify-items: center; }
+.progresso-escolha img { aspect-ratio: 3 / 4; border-radius: 12px; }
+.progresso-escolha button:disabled { opacity: 0.35; }
+.progresso-escolha [aria-pressed='true'] img { outline: 3px solid var(--raio); outline-offset: -3px; }
+.progresso-inteira img { width: 100%; max-height: 58dvh; object-fit: contain; border-radius: 14px; background: var(--fundo); }
+.progresso-inteira figcaption { margin-top: 10px; }

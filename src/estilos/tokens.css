@@ -1,0 +1,31 @@
+/* Cores, letras e medidas. Nenhuma tela escreve cor direto: usa estas variáveis. */
+:root {
+  color-scheme: dark;
+  --fundo: #0b1017;
+  --placa: #131c27;
+  --placa-2: #1a2634;
+  --placa-3: #243346;
+  --linha: rgb(158 196 232 / 0.11);
+  --linha-forte: rgb(158 196 232 / 0.24);
+  --texto: #edf3f9;
+  --texto-2: #aabccd;
+  --texto-3: #8296aa;
+  --raio: #7ad7ff;
+  --raio-claro: #c9f0ff;
+  --raio-fraco: rgb(122 215 255 / 0.13);
+  --sobre-raio: #03131d;
+  --musculo: #ff5143;
+  --musculo-2: #ff9d42;
+  --bom: #63dfa2;
+  --alerta: #ffc65c;
+  --ruim: #ff6f61;
+
+  --canto: 18px;
+  --canto-p: 12px;
+  --margem: 18px;
+  --barra-baixa: 64px;
+  --seguro-baixo: env(safe-area-inset-bottom, 0px);
+  --seguro-alto: env(safe-area-inset-top, 0px);
+  --mola: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --fonte: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+}

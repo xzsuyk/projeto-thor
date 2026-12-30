@@ -1,0 +1,9 @@
+.barra-ponta { --a: 34px; position: relative; display: inline-flex; align-items: center; height: var(--a); flex: none; }
+.barra-ponta.grande { --a: 132px; }
+.barra-ponta .eixo { width: 16px; height: 12%; background: var(--texto-3); border-radius: 2px 0 0 2px; }
+.barra-ponta .eixo.ponta { width: 12px; height: 18%; background: var(--texto-2); border-radius: 0 2px 2px 0; }
+.barra-ponta.grande .eixo { width: 54px; }
+.barra-ponta.grande .eixo.ponta { width: 34px; }
+.barra-ponta b { position: relative; width: 6px; height: calc(var(--h) * 100%); margin-right: 1.5px; border-radius: 2px; background: var(--raio); opacity: calc(0.35 + 0.65 * var(--h)); }
+.barra-ponta.grande b { width: 30px; margin-right: 4px; border-radius: 6px; opacity: 1; background: color-mix(in srgb, var(--raio) calc(20% + 60% * var(--h)), var(--placa-3)); }
+.barra-ponta.grande b span { position: absolute; left: 50%; top: calc(100% + 7px); transform: translateX(-50%); color: var(--texto); font-size: 15px; font-weight: 700; font-stretch: 80%; }

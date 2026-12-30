@@ -1,0 +1,21 @@
+.compras-resumo { display: flex; align-items: center; gap: 16px; margin: 22px 0 14px; }
+.compras-resumo > .numero { font-size: 72px; }
+.compras-resumo .pronto { color: var(--bom); }
+/* Um trecho por seção do mercado, do tamanho do número de itens dela. */
+.compras-corredores { display: flex; gap: 4px; margin-top: 10px; }
+.compras-corredores span { flex: 1 1 0; height: 8px; border-radius: 3px; background: var(--placa-3); overflow: hidden; }
+.compras-corredores i { display: block; height: 100%; background: var(--raio); transform-origin: left; transform: scaleX(var(--p)); transition: transform 300ms var(--mola); }
+
+.compras-conselho { margin: -6px 0 10px; }
+.compras-fim { color: var(--bom); }
+.compras-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 6px 0; text-align: left; }
+.compras-item:active { opacity: 0.7; }
+.compras-item .cresce > span { display: block; }
+.compras-nome { font-weight: 620; line-height: 1.25; }
+/* Etiqueta de preço da gôndola, com a quantidade no lugar do preço. */
+.compras-etiqueta { flex: none; display: grid; align-content: center; justify-items: center; gap: 3px; width: 86px; height: 64px; background: var(--placa-2); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); transition: background-color 200ms; }
+.compras-etiqueta .numero { font-size: 32px; }
+.compras-etiqueta > :last-child { color: var(--texto-2); font-size: 13px; font-weight: 600; line-height: 1; }
+.compras-item[aria-checked='true'] .compras-etiqueta { background: var(--placa); }
+.compras-item[aria-checked='true'] :is(.compras-etiqueta, .compras-nome) { color: var(--texto-3); }
+.compras-item[aria-checked='true'] .compras-nome { text-decoration: line-through; }
